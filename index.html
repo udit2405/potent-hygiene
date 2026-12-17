@@ -149,8 +149,37 @@ footer{padding:48px 0 30px;font-size:14px;color:var(--mute)}
 }
 @media(max-width:520px){.grid{gap:12px}.card .bd{padding:12px}.cats{grid-template-columns:1fr}.pr b{font-size:17px}}
 </style>
+<style>
+#gate{display:none}
+html.locked{overflow:hidden}
+html.locked body>*:not(#gate){display:none !important}
+html.locked #gate{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:20px}
+.gbox{background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px 30px;max-width:420px;width:100%;text-align:center}
+.gbox h1{font-size:26px;margin-bottom:10px}
+.gbox p{color:var(--mute);margin-bottom:22px}
+.gbox input{width:100%;padding:14px 20px;border-radius:99px;border:1px solid var(--line);font:inherit;font-size:16px;margin-bottom:12px}
+.gbox .btn{width:100%}
+#gerr{color:var(--rose-d);font-size:14px;margin-top:12px;min-height:20px}
+</style>
+<script>try{if(sessionStorage.getItem("ph_gate")!=="f68b00317e7e32457dc36b9651660065d4e57be4564f62a81185f0fa321854c2")document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}</script>
 </head>
 <body>
+<div id="gate"><form class="gbox" id="gform">
+  <h1>Free trial has ended</h1>
+  <p>Please contact the service provider as your free trial has ended.</p>
+  <input type="password" id="gpass" placeholder="Enter password" aria-label="Password" required>
+  <button class="btn" type="submit">Open website</button>
+  <div id="gerr" role="alert"></div>
+</form></div>
+<script>
+document.getElementById("gform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("potent-gate:"+document.getElementById("gpass").value));
+  const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  if(h==="f68b00317e7e32457dc36b9651660065d4e57be4564f62a81185f0fa321854c2"){try{sessionStorage.setItem("ph_gate",h)}catch(_){}document.documentElement.classList.remove("locked")}
+  else document.getElementById("gerr").textContent="Incorrect password";
+});
+</script>
 <div class="bar">🌿 Free discreet packaging on every order · Made in Jaipur, India</div>
 <header><div class="wrap nav">
   <a href="#top"><span class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C24 3 7 21 7 31a17 17 0 0034 0C41 21 24 3 24 3z" fill="#13808a"/><path d="M19 38V22h6.5a5 5 0 010 10H19" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="10" r="4.2" fill="#e8588a"/></svg><span class="lt"><b>potent</b><small>hygiene</small></span></span></a>
